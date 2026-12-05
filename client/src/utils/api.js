@@ -5,7 +5,7 @@
 //   return d;
 // };
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = import.meta.env.FRONTEND_API_BASE_URL || '';
 
 export const api = async (path, opts) => {
   const r = await fetch(`${API_BASE}/api${path}`, opts);
