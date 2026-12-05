@@ -1,0 +1,12 @@
+import express from 'express';
+import cors from 'cors';
+import api from './routes/api.js';
+import { PORT } from './config/index.js';
+import { notFound, onError } from './middleware/error.js';
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/api', api);
+app.use(notFound);
+app.use(onError);
+app.listen(PORT, () => console.log(`AURELLE API on http://localhost:${PORT}`));

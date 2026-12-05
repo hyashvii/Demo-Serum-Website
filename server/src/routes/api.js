@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import * as c from '../controllers/index.js';
+const r = Router();
+r.get('/products', c.listProducts);
+r.get('/products/:id', c.getProduct);
+r.get('/categories', c.listCategories);
+r.get('/reviews', c.listReviews);
+r.post('/newsletter', c.subscribe);
+r.post('/checkout', c.checkout);
+export default r;
